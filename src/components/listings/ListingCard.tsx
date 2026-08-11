@@ -91,7 +91,7 @@ export function ListingCard({ listing }: ListingCardProps) {
       {/* Location */}
       <div className="flex items-center space-x-1 text-xs text-gray-400">
         <MapPin className="w-3.5 h-3.5 text-gray-500" />
-        <span>{listing.city}, {listing.state} ({listing.pincode})</span>
+        <span>{listing.location.city}, {listing.location.state} ({listing.location.pincode})</span>
       </div>
     </div>
   );
