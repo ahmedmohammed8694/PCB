@@ -1,0 +1,12 @@
+name = "pcb-web"
+compatibility_date = "2026-08-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "apps/web/.next"
+
+[[kv_namespaces]]
+binding = "PCB_OTP_STORE"
+id = "pcb_otp_kv_namespace_id"
+
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "pcb_hyperdrive_connection_id"
