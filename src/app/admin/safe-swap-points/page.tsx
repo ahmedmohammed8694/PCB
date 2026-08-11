@@ -191,7 +191,7 @@ export default function AdminSafeSwapPointsPage() {
                 </div>
                 <p className="text-xs text-gray-400 flex items-start space-x-1">
                   <MapPin className="w-3.5 h-3.5 text-pcb-accent flex-shrink-0 mt-0.5" />
-                  <span>{pt.address}, {pt.city} - {pt.pincode}</span>
+                  <span>{pt.addressLine || pt.address}, {pt.city} - {pt.pincode}</span>
                 </p>
               </div>
             ))}

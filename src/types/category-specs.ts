@@ -19,10 +19,14 @@ export enum ListingCondition {
   FOR_PARTS = 'FOR_PARTS',
 }
 
+export type CpuSocket = 'AM4' | 'AM5' | 'LGA1700' | 'LGA1200' | 'LGA1151' | 'TR4' | string;
+export type GpuVram = '4GB GDDR6' | '6GB GDDR6' | '8GB GDDR6' | '12GB GDDR6X' | '16GB GDDR6X' | '24GB GDDR6X' | string;
+export type GpuPowerPins = 'None (PCIe 75W)' | '1x 6-pin' | '1x 8-pin' | '2x 8-pin' | '3x 8-pin' | '12VHPWR 16-pin' | string;
+
 export interface CpuSpecs {
-  socket: string; // e.g. AM4, AM5, LGA1700, LGA1200
-  tdp: string; // e.g. 65W, 105W, 125W
-  coresThreads?: string; // e.g. 8C/16T
+  socket: CpuSocket;
+  tdp: string;
+  coresThreads?: string;
   hasIntegratedGpu?: boolean;
   coolerIncluded?: boolean;
   hasInvoice?: boolean;
@@ -31,11 +35,11 @@ export interface CpuSpecs {
 }
 
 export interface GpuSpecs {
-  vram: string; // e.g. 8GB GDDR6, 12GB GDDR6X, 16GB GDDR6X
-  tdp: string; // e.g. 220W, 285W, 450W
-  lengthMm?: number; // e.g. 304mm (for cabinet clearance)
-  slotWidth?: string; // e.g. 2-Slot, 2.5-Slot, 3-Slot
-  powerPins?: string; // e.g. 1x 8-pin, 2x 8-pin, 12VHPWR 16-pin
+  vram: GpuVram;
+  tdp: string;
+  lengthMm?: number;
+  slotWidth?: string;
+  powerPins?: GpuPowerPins;
   hasInvoice?: boolean;
   hasOriginalBox?: boolean;
   warrantyExpiry?: string;
@@ -85,7 +89,3 @@ export function validateCategorySpecs(category: ListingCategory, specs: any): { 
   }
   return { valid: errors.length === 0, errors };
 }
-
-export type CpuSocket = string;
-export type GpuVram = string;
-export type GpuPowerPins = string;

@@ -13,6 +13,7 @@ export interface SafeSwapPointDto {
   name: string;
   category: 'POLICE_STATION' | 'TECH_PARK' | 'METRO_STATION' | 'VERIFIED_PARTNER_SHOP';
   addressLine: string;
+  address?: string;
   city: string;
   pincode: string;
   latitude: number;
