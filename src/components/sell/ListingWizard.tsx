@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CpuSocket, GpuVram, GpuPowerPins } from '@pcb/shared-types';
+import { CpuSocket, GpuVram, GpuPowerPins, ListingCategory, ListingCondition, FulfillmentTrack } from '@/types';
 import { Cpu, HardDrive, ShieldCheck, CheckCircle2, ChevronRight, AlertCircle, Clock } from 'lucide-react';
 
 export function ListingWizard() {

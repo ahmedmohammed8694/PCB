@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ContactPreferences } from '@pcb/shared-types';
+import { ContactPreferences } from '@/types';
 import { MessageSquare, Phone, Clock, AlertTriangle, ShieldAlert } from 'lucide-react';
 import { TurnstilePhoneModal } from '../auth/TurnstilePhoneModal';
 

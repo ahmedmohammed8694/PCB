@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ListingCard } from '@/components/listings/ListingCard';
-import { ListingCategory, ListingCondition, FulfillmentTrack, ListingDto } from '@pcb/shared-types';
+import { ListingCategory, ListingCondition, FulfillmentTrack, ListingDto } from '@/types';
 import { ShieldCheck, MapPin, Phone, Store, Award } from 'lucide-react';
 
 const MOCK_RETAILER_LISTINGS: ListingDto[] = [

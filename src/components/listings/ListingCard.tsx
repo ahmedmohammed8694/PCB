@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ListingDto, FulfillmentTrack } from '@pcb/shared-types';
+import { ListingDto, FulfillmentTrack } from '@/types';
 import { MapPin, ShieldCheck, Cpu, Truck, UserCheck } from 'lucide-react';
 
 interface ListingCardProps {

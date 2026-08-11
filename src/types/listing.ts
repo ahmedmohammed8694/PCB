@@ -25,6 +25,8 @@ export interface SellerContactPreferences {
   };
 }
 
+export type ContactPreferences = SellerContactPreferences;
+
 export interface SellerSecurityMetadata {
   phone_verified_via_otp: boolean;
   daily_reveal_count: number;

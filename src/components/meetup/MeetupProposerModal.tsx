@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { MeetupLocationType, SafeSwapPointDto } from '@pcb/shared-types';
+import { MeetupLocationType, SafeSwapPointDto } from '@/types';
 import { Calendar, Clock, MapPin, ShieldCheck, X } from 'lucide-react';
 
 interface MeetupProposerModalProps {

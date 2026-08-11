@@ -7,7 +7,7 @@ import { FuzzyMap } from '@/components/map/FuzzyMap';
 import { ChatDrawer } from '@/components/chat/ChatDrawer';
 import { SafetyBanner } from '@/components/common/SafetyBanner';
 import { EscrowCheckoutModal } from '@/components/escrow/EscrowCheckoutModal';
-import { ListingCategory, ListingCondition, FulfillmentTrack, ListingDto } from '@pcb/shared-types';
+import { ListingCategory, ListingCondition, FulfillmentTrack, ListingDto } from '@/types';
 import { Cpu, ShieldCheck, MapPin, Search, SlidersHorizontal, MessageSquare, CreditCard } from 'lucide-react';
 
 const MOCK_LISTINGS: ListingDto[] = [

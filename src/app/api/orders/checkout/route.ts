@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { calculateEscrowFee } from '@pcb/shared-types';
+import { calculateEscrowFee } from '@/types';
 
 export const runtime = 'edge';
 

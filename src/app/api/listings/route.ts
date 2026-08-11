@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { validateCategorySpecs } from '@pcb/shared-types';
+import { validateCategorySpecs } from '@/types';
 
 export const runtime = 'edge';
 

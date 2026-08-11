@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { SafeSwapPointDto } from '@pcb/shared-types';
+import { SafeSwapPointDto } from '@/types';
 import { MapPin, Plus, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export default function AdminSafeSwapPointsPage() {

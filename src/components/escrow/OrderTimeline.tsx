@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { OrderStatus, OrderDto } from '@pcb/shared-types';
+import { OrderStatus, OrderDto } from '@/types';
 import { CheckCircle2, Clock, AlertTriangle, ShieldCheck, Truck, Video, FileText } from 'lucide-react';
 
 interface OrderTimelineProps {

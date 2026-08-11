@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { calculateEscrowFee } from '@pcb/shared-types';
+import { calculateEscrowFee } from '@/types';
 import { SafetyBanner } from '../common/SafetyBanner';
 import { ShieldCheck, Truck, CreditCard, Lock, X } from 'lucide-react';
 

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { OrderTimeline } from '@/components/escrow/OrderTimeline';
 import { VideoUploadBox } from '@/components/escrow/VideoUploadBox';
-import { OrderDto, OrderStatus, DisputeResolution } from '@pcb/shared-types';
+import { OrderDto, OrderStatus, DisputeResolution } from '@/types';
 import { Truck, Video, ArrowLeft } from 'lucide-react';
 
 export default function OrderDetailsPage({ params }: { params: { id: string } }) {

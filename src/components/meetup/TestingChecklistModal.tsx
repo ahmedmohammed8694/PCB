@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CATEGORY_TESTING_CHECKLISTS, ChecklistItem } from '@pcb/shared-types';
+import { CATEGORY_TESTING_CHECKLISTS, ChecklistItem } from '@/types';
 import { CheckSquare, Square, ShieldCheck, Cpu, X, FileCheck } from 'lucide-react';
 
 interface TestingChecklistModalProps {

@@ -6,6 +6,8 @@ export enum MeetupStatus {
   CANCELLED = 'CANCELLED',
 }
 
+export type MeetupLocationType = 'SAFE_SWAP_POINT' | 'PUBLIC_PLACE' | 'POLICE_STATION' | 'SELLER_LOCATION';
+
 export interface SafeSwapPointDto {
   id: string;
   name: string;

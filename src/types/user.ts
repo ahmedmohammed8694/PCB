@@ -5,6 +5,12 @@ export enum UserRole {
   ADMIN = 'ADMIN',
 }
 
+export enum ContactRevealStatus {
+  ALLOWED = 'ALLOWED',
+  LIMIT_EXCEEDED = 'LIMIT_EXCEEDED',
+  BLOCKED = 'BLOCKED',
+}
+
 export interface UserDto {
   id: string;
   phoneNumber: string;

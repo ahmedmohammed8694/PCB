@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { OrderDto, OrderStatus, DisputeResolution } from '@pcb/shared-types';
+import { OrderDto, OrderStatus, DisputeResolution } from '@/types';
 import { ShieldAlert, Video, CheckCircle2, RefreshCw, Lock, ArrowLeftRight } from 'lucide-react';
 
 const MOCK_DISPUTED_ORDERS: OrderDto[] = [
