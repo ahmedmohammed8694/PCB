@@ -13,7 +13,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Listing ID and amount are required' }, { status: 400 });
     }
 
-    const { fee, total } = calculateEscrowFee(amount);
+    const fee = calculateEscrowFee(amount);
+    const total = amount + fee;
     const orderId = `ORD-PCB-${Math.floor(100000 + Math.random() * 900000)}`;
 
     const order = {
