@@ -51,7 +51,7 @@ export function MeetupProposerModal({
     if (locationType === 'SAFE_SWAP_POINT') {
       const ssp = safeSwapPoints.find((s) => s.id === selectedSspId);
       locationName = ssp ? ssp.name : 'Safe Swap Point Repair Shop';
-    } else if (locationType === 'SELLER_SPOT') {
+    } else if (locationType === 'SELLER_LOCATION') {
       locationName = "Seller's Spot (Address revealed after confirmation)";
     }
 
@@ -110,7 +110,7 @@ export function MeetupProposerModal({
             >
               <option value="SAFE_SWAP_POINT">Official Safe Swap Point (Partner Shop)</option>
               <option value="NEUTRAL_CAFE">Neutral Public Location (Cafe / Mall)</option>
-              <option value="SELLER_SPOT">Seller's Address / Workshop</option>
+              <option value="SELLER_LOCATION">Seller's Address / Workshop</option>
             </select>
           </div>
 
