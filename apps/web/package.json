@@ -4,9 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "npx @cloudflare/next-on-pages",
-    "pages:build": "npx @cloudflare/next-on-pages",
-    "deploy": "npx @cloudflare/next-on-pages && npx wrangler pages deploy .vercel/output/static --project-name=pcb",
+    "build": "next build",
+    "deploy": "next build && npx wrangler pages deploy .next --project-name=pcb",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit"
@@ -22,7 +21,6 @@
     "tailwind-merge": "^2.3.0"
   },
   "devDependencies": {
-    "@cloudflare/next-on-pages": "^1.13.7",
     "@types/node": "^20.12.12",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
