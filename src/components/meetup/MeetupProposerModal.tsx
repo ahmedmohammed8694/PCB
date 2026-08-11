@@ -109,7 +109,7 @@ export function MeetupProposerModal({
               className="w-full px-3 py-2 bg-pcb-dark border border-pcb-border rounded-lg text-white text-xs font-semibold"
             >
               <option value="SAFE_SWAP_POINT">Official Safe Swap Point (Partner Shop)</option>
-              <option value="NEUTRAL_CAFE">Neutral Public Location (Cafe / Mall)</option>
+              <option value="PUBLIC_PLACE">Neutral Public Location (Cafe / Mall)</option>
               <option value="SELLER_LOCATION">Seller's Address / Workshop</option>
             </select>
           </div>
@@ -129,7 +129,7 @@ export function MeetupProposerModal({
                 ))}
               </select>
             </div>
-          ) : locationType === 'NEUTRAL_CAFE' ? (
+          ) : locationType === 'PUBLIC_PLACE' ? (
             <div>
               <label className="block text-xs font-semibold text-gray-300 uppercase mb-1">Cafe / Public Location Name</label>
               <input
