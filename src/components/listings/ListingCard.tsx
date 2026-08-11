@@ -39,28 +39,29 @@ export function ListingCard({ listing }: ListingCardProps) {
 
       {/* Hardware Specs Pills */}
       <div className="flex flex-wrap gap-2 text-xs text-gray-300">
-        {listing.technicalSpecs.socket && (
+        {(listing.technicalSpecs as any).socket && (
           <span className="flex items-center space-x-1 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded">
             <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Socket: {listing.technicalSpecs.socket}</span>
+            <span>Socket: {(listing.technicalSpecs as any).socket}</span>
           </span>
         )}
-        {listing.technicalSpecs.vram && (
+        {(listing.technicalSpecs as any).vram && (
           <span className="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded">
-            VRAM: {listing.technicalSpecs.vram}
+            VRAM: {(listing.technicalSpecs as any).vram}
           </span>
         )}
-        {listing.technicalSpecs.ramGeneration && (
+        {(listing.technicalSpecs as any).ramGeneration && (
           <span className="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded">
-            Gen: {listing.technicalSpecs.ramGeneration}
+            Gen: {(listing.technicalSpecs as any).ramGeneration}
           </span>
         )}
-        {listing.technicalSpecs.hasInvoice && (
+        {(listing.technicalSpecs as any).hasInvoice && (
           <span className="bg-emerald-950/60 border border-emerald-700/50 text-emerald-300 px-2.5 py-1 rounded">
             GST Invoice Available
           </span>
         )}
       </div>
+
 
       {/* Price & Fulfillment Tracks */}
       <div className="pt-2 border-t border-pcb-border flex items-end justify-between">
