@@ -7,7 +7,7 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "deploy": "cd apps/web && npx wrangler deploy",
+    "deploy": "pnpm --filter @pcb/web run deploy",
     "db:generate": "pnpm --filter @pcb/database generate",
     "db:migrate": "pnpm --filter @pcb/database migrate"
   },
