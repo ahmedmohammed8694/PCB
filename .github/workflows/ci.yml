@@ -1,0 +1,62 @@
+name: PCB Platform CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  lint-and-test:
+    name: Lint, Typecheck & Run Tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pcb_db_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check TypeScript Types
+        run: pnpm typecheck
+
+      - name: Run Linters
+        run: pnpm lint
+
+      - name: Apply PostGIS Database Migrations
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/pcb_db_test?schema=public
+        run: pnpm db:migrate --name init
+
+      - name: Execute Automated Unit & Integration Tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/pcb_db_test?schema=public
+          FIREBASE_PROJECT_ID: pcb-marketplace-test
+        run: pnpm test

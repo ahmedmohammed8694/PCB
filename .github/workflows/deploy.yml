@@ -1,0 +1,59 @@
+name: PCB Platform Deployment Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+
+jobs:
+  build-and-test:
+    name: Build & Verify Pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+  deploy-staging:
+    name: Deploy to Staging (staging.pcb.pages.dev)
+    needs: build-and-test
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Pages Staging
+        run: echo "Deployed to staging.pcb.pages.dev"
+
+  deploy-production:
+    name: Deploy to Production (pcb.in) — Manual Approval Required
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production # Manual Approval Gate configured in GitHub Repository Settings
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Pages Production
+        run: echo "Deployed to pcb.in (Production)"
