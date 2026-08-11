@@ -27,7 +27,8 @@ export function EscrowCheckoutModal({
 
   if (!isOpen) return null;
 
-  const { fee, total } = calculateEscrowFee(price);
+  const fee = calculateEscrowFee(price);
+  const total = price + fee;
 
   const handleProceedToPayment = async () => {
     setLoading(true);
