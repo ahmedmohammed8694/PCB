@@ -16,16 +16,6 @@ export enum DisputeResolution {
   REFUND_TO_BUYER = 'REFUND_TO_BUYER',
 }
 
-export interface OrderAuditLogDto {
-  id: string;
-  orderId: string;
-  fromStatus: OrderStatus;
-  toStatus: OrderStatus;
-  actorId: string;
-  note?: string;
-  createdAt: Date | string;
-}
-
 export interface OrderDto {
   id: string;
   listingId: string;
@@ -37,30 +27,39 @@ export interface OrderDto {
   escrowPaymentId?: string;
   escrowStatus?: string;
   courierShipmentId?: string;
-  shippingLabelUrl?: string;
   trackingNumber?: string;
   sellerPackingVideoUrl?: string;
   buyerUnboxingVideoUrl?: string;
-  deliveredAt?: Date | string;
-  inspectionExpiresAt?: Date | string;
+  inspectionEndsAt?: string;
   disputeReason?: string;
   disputeResolution?: DisputeResolution;
-  resolvedAt?: Date | string;
-  createdAt: Date | string;
-  updatedAt: Date | string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface OrderAuditLogDto {
+  id: string;
+  orderId: string;
+  fromStatus?: OrderStatus;
+  toStatus: OrderStatus;
+  actorId: string;
+  notes?: string;
+  createdAt: string;
 }
 
 export interface CreateOrderInput {
   listingId: string;
   amount: number;
+  shippingAddress: {
+    name: string;
+    phone: string;
+    addressLine: string;
+    city: string;
+    state: string;
+    pincode: string;
+  };
 }
 
-/**
- * Calculates PCB Escrow Service Fee (2.0% standard for hardware transactions)
- */
-export function calculateEscrowFee(amount: number): { fee: number; total: number } {
-  const FEE_PERCENTAGE = 0.02; // 2.0%
-  const fee = Math.round(amount * FEE_PERCENTAGE * 100) / 100;
-  const total = amount + fee;
-  return { fee, total };
+export function calculateEscrowFee(amount: number): number {
+  return Math.round(amount * 0.02);
 }

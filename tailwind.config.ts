@@ -13,15 +13,12 @@ const config: Config = {
           dark: '#0B0F19',
           card: '#111827',
           border: '#1F2937',
-          accent: '#06B6D4',
-          accentHover: '#0891B2',
-          success: '#10B981',
-          warning: '#F59E0B',
+          accent: '#00F2FE',
+          accentHover: '#4FACFE',
         },
       },
     },
   },
   plugins: [],
 };
-
 export default config;

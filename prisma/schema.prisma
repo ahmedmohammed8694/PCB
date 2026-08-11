@@ -1,0 +1,170 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [postgis]
+}
+
+enum UserRole {
+  BUYER
+  SELLER
+  VERIFIED_RETAILER
+  ADMIN
+}
+
+enum ListingCategory {
+  CPU
+  GPU
+  RAM
+  MOTHERBOARD
+  STORAGE
+  PSU
+  CABINET
+  COOLER
+  ACCESSORY
+  COMPLETE_BUILD
+}
+
+enum ListingCondition {
+  NEW
+  OPEN_BOX
+  REFURBISHED
+  PRE_OWNED
+  FOR_PARTS
+}
+
+enum FulfillmentTrack {
+  LOCAL_PICKUP
+  COURIER_ESCROW
+}
+
+enum OrderStatus {
+  CREATED
+  PAYMENT_HELD_IN_ESCROW
+  SELLER_PACKING_VIDEO_UPLOADED
+  SHIPPED
+  DELIVERED
+  BUYER_INSPECTION_WINDOW_OPEN
+  FUNDS_RELEASED
+  DISPUTED
+  RESOLVED_REFUNDED
+}
+
+enum DisputeResolution {
+  PENDING
+  RELEASE_TO_SELLER
+  REFUND_TO_BUYER
+}
+
+model User {
+  id               String   @id @default(uuid())
+  phoneNumber      String   @unique
+  isPhoneVerified  Boolean  @default(false)
+  name             String?
+  email            String?  @unique
+  role             UserRole @default(BUYER)
+  storeName        String?
+  locationCity     String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  listings         Listing[]
+  contactReveals   ContactReveal[]
+  buyerOrders      Order[]  @relation("BuyerOrders")
+  sellerOrders     Order[]  @relation("SellerOrders")
+}
+
+model Listing {
+  id                   String            @id @default(uuid())
+  sellerId             String
+  title                String
+  description          String
+  price                Float
+  category             ListingCategory
+  condition            ListingCondition
+  technicalSpecs       Json
+  phoneCallEnabled     Boolean           @default(true)
+  whatsappEnabled      Boolean           @default(true)
+  inAppChatEnabled     Boolean           @default(true)
+  useMaskedCalling     Boolean           @default(false)
+  callStartHour        String            @default("09:00")
+  callEndHour          String            @default("21:00")
+  phoneVerifiedViaOtp  Boolean           @default(true)
+  dailyRevealCount     Int               @default(0)
+  fulfillmentTracks    FulfillmentTrack[]
+  latitude             Float
+  longitude            Float
+  city                 String
+  pincode              String
+  state                String?
+  status               String            @default("ACTIVE")
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  seller               User              @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  contactReveals       ContactReveal[]
+  orders               Order[]
+}
+
+model ContactReveal {
+  id          String   @id @default(uuid())
+  buyerId     String
+  sellerId    String
+  listingId   String
+  revealedAt  DateTime @default(now())
+  ipAddress   String?
+
+  buyer       User     @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  listing     Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@index([buyerId, revealedAt])
+}
+
+model Order {
+  id                    String             @id @default(uuid())
+  listingId             String
+  buyerId               String
+  sellerId              String
+  status                OrderStatus        @default(CREATED)
+  amount                Float
+  escrowFee             Float
+  escrowPaymentId       String?
+  escrowStatus          String?
+  courierShipmentId     String?
+  trackingNumber        String?
+  sellerPackingVideoUrl String?
+  buyerUnboxingVideoUrl String?
+  inspectionEndsAt      DateTime?
+  disputeReason         String?
+  disputeResolution     DisputeResolution  @default(PENDING)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  listing               Listing            @relation(fields: [listingId], references: [id])
+  buyer                 User               @relation("BuyerOrders", fields: [buyerId], references: [id])
+  seller                User               @relation("SellerOrders", fields: [sellerId], references: [id])
+  auditLogs             OrderAuditLog[]
+}
+
+model OrderAuditLog {
+  id         String       @id @default(uuid())
+  orderId    String
+  fromStatus OrderStatus?
+  toStatus   OrderStatus
+  actorId    String
+  notes      String?
+  createdAt  DateTime     @default(now())
+
+  order      Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model AdminSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
