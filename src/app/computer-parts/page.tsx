@@ -27,18 +27,18 @@ interface PartItem {
 
 // ─── Part Categories ──────────────────────────────────────────────────────────
 const PART_SUBTYPES = [
-  { id: 'ALL',          icon: '🖥️', label: 'All Computer Parts' },
-  { id: 'cpu',          icon: '⚙️', label: 'Processors (CPUs)' },
-  { id: 'gpu',          icon: '🎮', label: 'Graphics Cards (GPUs)' },
-  { id: 'motherboard',  icon: '🔌', label: 'Motherboards' },
-  { id: 'ram',          icon: '💾', label: 'RAM (Memory)' },
-  { id: 'storage',      icon: '💿', label: 'Storage (SSDs & HDDs)' },
-  { id: 'psu',          icon: '⚡', label: 'Power Supplies (SMPS)' },
-  { id: 'cabinet',      icon: '🏗️', label: 'Cabinets (PC Cases)' },
-  { id: 'cooler',       icon: '❄️', label: 'CPU Coolers & AIOs' },
-  { id: 'custom_cool',  icon: '🌊', label: 'Custom Cooling (DIY)' },
-  { id: 'monitor',      icon: '🖥️', label: 'Gaming Monitors' },
-  { id: 'laptop',       icon: '💻', label: 'Laptops' },
+  { id: 'ALL',          icon: '🖥️', label: 'All Computer Parts', count: '67,000+', desc: 'Browse all internal components & PC hardware' },
+  { id: 'cpu',          icon: '⚙️', label: 'Processors (CPUs)', count: '8,420', desc: 'AMD Ryzen (AM5/AM4) & Intel Core (LGA1700/1200)' },
+  { id: 'gpu',          icon: '🎮', label: 'Graphics Cards (GPUs)', count: '9,800', desc: 'NVIDIA RTX 40/30 Series & AMD Radeon RX 7000' },
+  { id: 'motherboard',  icon: '🔌', label: 'Motherboards', count: '6,150', desc: 'AM5 B650/X670, LGA1700 Z790/B760, ATX, mATX, ITX' },
+  { id: 'ram',          icon: '💾', label: 'RAM (Memory)', count: '5,300', desc: 'DDR5 6000MHz+ & DDR4 Dual Channel Kits' },
+  { id: 'storage',      icon: '💿', label: 'Storage (SSDs & HDDs)', count: '7,900', desc: 'Gen5 & Gen4 NVMe M.2 SSDs, SATA SSDs, 3.5" HDDs' },
+  { id: 'psu',          icon: '⚡', label: 'Power Supplies (SMPS)', count: '4,600', desc: '80+ Gold/Platinum Modular PSUs (650W to 1200W+)' },
+  { id: 'cabinet',      icon: '🏗️', label: 'Cabinets (PC Cases)', count: '3,850', desc: 'Mid Tower, Full Tower, Dual Chamber & SFF Cases' },
+  { id: 'cooler',       icon: '❄️', label: 'CPU Coolers & AIOs', count: '4,100', desc: '240/360mm Liquid AIOs & Noctua Air Coolers' },
+  { id: 'custom_cool',  icon: '🌊', label: 'Custom Cooling (DIY)', count: '1,250', desc: 'EKWB/Corsair Pumps, Reservoirs, Blocks & Fittings' },
+  { id: 'monitor',      icon: '🖥️', label: 'Gaming Monitors', count: '5,600', desc: '144Hz, 165Hz, 240Hz, 4K, QHD, IPS & OLED Displays' },
+  { id: 'laptop',       icon: '💻', label: 'Laptops', count: '14,250', desc: 'Gaming & Workstation Laptops (RTX / Apple Silicon)' },
 ];
 
 const CAT_ID_MAP: Record<string, string> = {
@@ -224,6 +224,7 @@ function PartsContent() {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTER);
   const [sortBy, setSortBy] = useState<'date' | 'priceAsc' | 'priceDesc'>('date');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [showCategoryDropdown, setShowCategoryDropdown] = useState<boolean>(false);
 
   useEffect(() => {
     const rawSub = searchParams.get('sub') || searchParams.get('cat') || searchParams.get('category');
@@ -231,10 +232,22 @@ function PartsContent() {
       const mapped = CAT_ID_MAP[rawSub] || rawSub;
       setFilters((prev) => ({ ...prev, subtype: mapped }));
     }
+    if (searchParams.get('popup') === 'true') {
+      setShowCategoryDropdown(true);
+    }
   }, [searchParams]);
 
-  const toggleFav = (id: string) =>
+  const handleSubtypeSelect = (id: string) => {
+    if (id === 'ALL') {
+      setShowCategoryDropdown((prev) => !prev);
+    }
+    set('subtype', id);
+  };
+
+  const toggleFav = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
     setItems((p) => p.map((i) => (i.id === id ? { ...i, isFavorite: !i.isFavorite } : i)));
+  };
 
   const set = <K extends keyof FilterState>(key: K, val: FilterState[K]) =>
     setFilters((p) => ({ ...p, [key]: val }));
@@ -495,14 +508,14 @@ function PartsContent() {
         </div>
       </div>
 
-      {/* ── Subcategory Pill Bar (Container width matches max-w-7xl exactly) ──── */}
-      <div className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none">
+      {/* ── Subcategory Pill Bar (With Dropdown Menu Popup) ─────────────── */}
+      <div className="bg-white border-b border-gray-200 shadow-sm relative z-30">
+        <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none relative">
           {PART_SUBTYPES.map((s) => (
             <button
               key={s.id}
               type="button"
-              onClick={() => set('subtype', s.id)}
+              onClick={() => handleSubtypeSelect(s.id)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 ${
                 filters.subtype === s.id
                   ? 'bg-teal-700 text-white shadow-md shadow-teal-300'
@@ -511,16 +524,62 @@ function PartsContent() {
             >
               <span>{s.icon}</span>
               <span>{s.label}</span>
+              {s.id === 'ALL' && <span className="text-[10px] ml-0.5">{showCategoryDropdown ? '▲' : '▼'}</span>}
             </button>
           ))}
           <Link
-            href="/computer-accessories"
+            href="/computer-accessories?popup=true"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-purple-100 text-purple-700 hover:bg-purple-200 transition-all flex-shrink-0 ml-auto"
           >
             <span>🎮</span>
             <span>Computer Accessories →</span>
           </Link>
         </div>
+
+        {/* ── DROPDOWN MENU POPUP BELOW THE BAR ──────────────────────────── */}
+        {showCategoryDropdown && (
+          <div className="max-w-7xl mx-auto px-4 relative">
+            <div className="absolute left-4 top-1 z-50 bg-white border-2 border-teal-600 rounded-2xl shadow-2xl p-5 w-full max-w-2xl animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="flex items-center justify-between border-b border-gray-100 pb-2 mb-3">
+                <div className="flex items-center space-x-2">
+                  <span className="text-xl">🖥️</span>
+                  <h3 className="font-black text-sm text-teal-900 uppercase tracking-wide">Computer Parts Categories</h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowCategoryDropdown(false)}
+                  className="text-xs font-bold text-gray-400 hover:text-teal-800 px-2 py-1"
+                >
+                  ✕ Close Dropdown
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-80 overflow-y-auto">
+                {PART_SUBTYPES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      set('subtype', cat.id);
+                      setShowCategoryDropdown(false);
+                    }}
+                    className={`flex items-center space-x-2.5 p-2.5 rounded-xl border text-left transition-all ${
+                      filters.subtype === cat.id
+                        ? 'border-teal-600 bg-teal-50 text-teal-900 font-bold'
+                        : 'border-gray-100 hover:border-teal-300 hover:bg-teal-50/50 text-gray-700'
+                    }`}
+                  >
+                    <span className="text-2xl">{cat.icon}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold truncate">{cat.label}</div>
+                      <div className="text-[10px] text-gray-400 font-semibold">{cat.count} listings</div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       <main className="max-w-7xl mx-auto px-4 py-6 w-full flex-1">
@@ -552,12 +611,21 @@ function PartsContent() {
 
               {/* Category list */}
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-black text-teal-800 uppercase tracking-wider">COMPONENT TYPE</h4>
+                <div className="flex items-center justify-between">
+                  <h4 className="text-[11px] font-black text-teal-800 uppercase tracking-wider">COMPONENT TYPE</h4>
+                  <button
+                    type="button"
+                    onClick={() => setShowCategoryDropdown(!showCategoryDropdown)}
+                    className="text-[10px] font-bold text-teal-600 hover:underline"
+                  >
+                    Dropdown Menu ▾
+                  </button>
+                </div>
                 <ul className="space-y-0.5">
                   {PART_SUBTYPES.map((s) => (
                     <li
                       key={s.id}
-                      onClick={() => set('subtype', s.id)}
+                      onClick={() => handleSubtypeSelect(s.id)}
                       className={`flex items-center gap-2 px-2 py-1.5 rounded-lg cursor-pointer text-xs font-semibold transition-colors ${
                         filters.subtype === s.id
                           ? 'bg-teal-700 text-white font-bold'
@@ -640,6 +708,13 @@ function PartsContent() {
                 </p>
               </div>
               <div className="flex items-center gap-3 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setShowCategoryDropdown(!showCategoryDropdown)}
+                  className="px-3 py-1.5 bg-teal-50 border border-teal-200 text-teal-800 font-bold rounded-lg hover:bg-teal-100 transition-colors flex items-center gap-1.5"
+                >
+                  <span>🖥️ Category Selector ▾</span>
+                </button>
                 <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
                   {(['grid', 'list'] as const).map((mode) => (
                     <button key={mode} type="button" onClick={() => setViewMode(mode)}
@@ -677,10 +752,14 @@ function PartsContent() {
             ) : viewMode === 'grid' ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {filtered.map((item) => (
-                  <div key={item.id} className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-200 group cursor-pointer">
+                  <div
+                    key={item.id}
+                    onClick={() => router.push(`/item/${item.id}`)}
+                    className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-200 group cursor-pointer"
+                  >
                     <div className="relative overflow-hidden">
                       <img src={item.image} alt={item.title} className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300" />
-                      <button type="button" onClick={() => toggleFav(item.id)}
+                      <button type="button" onClick={(e) => toggleFav(item.id, e)}
                         className="absolute top-2.5 right-2.5 w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow hover:scale-110 transition-transform"
                         aria-label="Toggle Favourite">{item.isFavorite ? '❤️' : '🤍'}</button>
                       <span className={`absolute top-2.5 left-2.5 text-[10px] font-black px-2 py-0.5 rounded-full ${condBadge(item.condition)}`}>{item.condition}</span>
@@ -706,7 +785,11 @@ function PartsContent() {
             ) : (
               <div className="space-y-3">
                 {filtered.map((item) => (
-                  <div key={item.id} className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-all flex items-center gap-4 group cursor-pointer">
+                  <div
+                    key={item.id}
+                    onClick={() => router.push(`/item/${item.id}`)}
+                    className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-all flex items-center gap-4 group cursor-pointer"
+                  >
                     <img src={item.image} alt={item.title} className="w-28 h-20 rounded-lg object-cover flex-shrink-0" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
@@ -714,7 +797,7 @@ function PartsContent() {
                           <div className="text-xl font-black text-teal-800">₹ {item.price.toLocaleString('en-IN')}</div>
                           <h3 className="text-xs font-bold text-gray-800 group-hover:text-teal-700 line-clamp-1 mt-0.5">{item.title}</h3>
                         </div>
-                        <button type="button" onClick={() => toggleFav(item.id)} className="text-lg flex-shrink-0">{item.isFavorite ? '❤️' : '🤍'}</button>
+                        <button type="button" onClick={(e) => toggleFav(item.id, e)} className="text-lg flex-shrink-0">{item.isFavorite ? '❤️' : '🤍'}</button>
                       </div>
                       <div className="flex flex-wrap gap-1 mt-2">
                         {Object.values(item.specs).slice(0, 4).map((v, i) => (
@@ -746,7 +829,7 @@ function PartsContent() {
               <div className="bg-gradient-to-r from-purple-700 to-indigo-700 rounded-xl p-5 text-white shadow-lg">
                 <h3 className="font-black text-base">Looking for Accessories?</h3>
                 <p className="text-sm text-purple-200 mt-0.5">Keyboards, mice, headsets &amp; more.</p>
-                <button type="button" onClick={() => router.push('/computer-accessories')}
+                <button type="button" onClick={() => router.push('/computer-accessories?popup=true')}
                   className="mt-3 bg-white text-purple-800 font-black px-5 py-2 rounded-lg text-xs hover:bg-purple-50 transition-colors">
                   Browse Accessories →
                 </button>

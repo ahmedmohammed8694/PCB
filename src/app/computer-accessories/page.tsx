@@ -27,23 +27,23 @@ interface PeriphItem {
 
 // ─── Subcategory Definitions ──────────────────────────────────────────────────
 const PERIPH_SUBTYPES = [
-  { id: 'ALL',          icon: '🖥️', label: 'All Peripherals' },
-  { id: 'keyboard',     icon: '⌨️', label: 'Keyboards' },
-  { id: 'mouse',        icon: '🖱️', label: 'Mice' },
-  { id: 'headset',      icon: '🎧', label: 'Headsets & Headphones' },
-  { id: 'mousepad',     icon: '🖲️', label: 'Mousepads & Desk Mats' },
-  { id: 'microphone',   icon: '🎙️', label: 'Microphones' },
-  { id: 'webcam',       icon: '📷', label: 'Webcams' },
-  { id: 'controller',   icon: '🎮', label: 'Controllers & Gamepads' },
-  { id: 'joystick',     icon: '🕹️', label: 'Joystick / HOTAS / Wheel' },
-  { id: 'capture',      icon: '📡', label: 'Capture Cards' },
-  { id: 'speaker',      icon: '🔊', label: 'Speakers & Soundbars' },
-  { id: 'rgb',          icon: '💡', label: 'RGB Lighting' },
-  { id: 'chair',        icon: '🪑', label: 'Gaming Chairs' },
-  { id: 'monitor_arm',  icon: '🖥️', label: 'Monitor Arms & Stands' },
-  { id: 'bag',          icon: '💼', label: 'Laptop Bags & Sleeves' },
-  { id: 'usb_hub',      icon: '🔌', label: 'USB Hubs & Docking Stations' },
-  { id: 'printer',      icon: '🖨️', label: 'Printers & Scanners' },
+  { id: 'ALL',          icon: '🎮', label: 'All Computer Accessories', count: '11,400+', desc: 'Browse all gaming peripherals & computer accessories' },
+  { id: 'keyboard',     icon: '⌨️', label: 'Keyboards', count: '3,100', desc: 'Mechanical (Red, Blue, Brown switches), Hall Effect & Wireless' },
+  { id: 'mouse',        icon: '🖱️', label: 'Mice', count: '2,850', desc: 'Ultra-lightweight wireless gaming mice & ergonomic mice' },
+  { id: 'headset',      icon: '🎧', label: 'Headsets & Headphones', count: '2,400', desc: '7.1 Surround wireless gaming headsets & IEMs' },
+  { id: 'mousepad',     icon: '🖲️', label: 'Mousepads & Desk Mats', count: '1,200', desc: 'XXL Desk mats, Control/Speed cloth pads & Glass pads' },
+  { id: 'microphone',   icon: '🎙️', label: 'Microphones', count: '950', desc: 'USB Condenser & XLR Dynamic microphones for streaming' },
+  { id: 'webcam',       icon: '📷', label: 'Webcams', count: '820', desc: '4K Ultra HD & 1080p 60fps webcams with HDR' },
+  { id: 'controller',   icon: '🎮', label: 'Controllers & Gamepads', count: '1,450', desc: 'DualSense Edge, Xbox Wireless & Pro gamepads for PC' },
+  { id: 'joystick',     icon: '🕹️', label: 'Joystick / HOTAS / Wheel', count: '380', desc: 'Flight sticks, HOTAS & Thrustmaster racing wheels' },
+  { id: 'capture',      icon: '📡', label: 'Capture Cards', count: '290', desc: 'Elgato HD60X & AverMedia 4K HDR capture cards' },
+  { id: 'speaker',      icon: '🔊', label: 'Speakers & Soundbars', count: '640', desc: 'Desktop 2.0/2.1 speakers & Bluetooth soundbars' },
+  { id: 'rgb',          icon: '💡', label: 'RGB Lighting', count: '510', desc: 'ARGB light strips, screenbars & ambient lighting' },
+  { id: 'chair',        icon: '🪑', label: 'Gaming Chairs', count: '780', desc: 'Ergonomic mesh & leather gaming chairs' },
+  { id: 'monitor_arm',  icon: '🖥️', label: 'Monitor Arms & Stands', count: '430', desc: 'Single & dual gas-spring heavy-duty monitor arms' },
+  { id: 'bag',          icon: '💼', label: 'Laptop Bags & Sleeves', count: '890', desc: 'Waterproof gaming laptop backpacks & sleeves' },
+  { id: 'usb_hub',      icon: '🔌', label: 'USB Hubs & Docking Stations', count: '620', desc: 'Thunderbolt 4 & USB-C multi-port docking stations' },
+  { id: 'printer',      icon: '🖨️', label: 'Printers & Scanners', count: '1,100', desc: 'Wireless inkjet, laser printers & flatbed scanners' },
 ];
 
 const CAT_ID_MAP: Record<string, string> = {
@@ -214,6 +214,7 @@ function AccessoriesContent() {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTER);
   const [sortBy, setSortBy] = useState<'date' | 'priceAsc' | 'priceDesc'>('date');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [showCategoryDropdown, setShowCategoryDropdown] = useState<boolean>(false);
 
   useEffect(() => {
     const rawSub = searchParams.get('sub') || searchParams.get('cat') || searchParams.get('category');
@@ -221,10 +222,22 @@ function AccessoriesContent() {
       const mapped = CAT_ID_MAP[rawSub] || rawSub;
       setFilters((prev) => ({ ...prev, subtype: mapped }));
     }
+    if (searchParams.get('popup') === 'true') {
+      setShowCategoryDropdown(true);
+    }
   }, [searchParams]);
 
-  const toggleFav = (id: string) =>
+  const handleSubtypeSelect = (id: string) => {
+    if (id === 'ALL') {
+      setShowCategoryDropdown((prev) => !prev);
+    }
+    set('subtype', id);
+  };
+
+  const toggleFav = (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
     setItems((p) => p.map((i) => (i.id === id ? { ...i, isFavorite: !i.isFavorite } : i)));
+  };
 
   const set = <K extends keyof FilterState>(key: K, val: FilterState[K]) =>
     setFilters((p) => ({ ...p, [key]: val }));
@@ -400,14 +413,14 @@ function AccessoriesContent() {
         </div>
       </div>
 
-      {/* ── Subcategory Pill Bar (Container width matches max-w-7xl exactly) ──── */}
-      <div className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none">
+      {/* ── Subcategory Pill Bar (With Dropdown Menu Popup) ─────────────── */}
+      <div className="bg-white border-b border-gray-200 shadow-sm relative z-30">
+        <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none relative">
           {PERIPH_SUBTYPES.map((s) => (
             <button
               key={s.id}
               type="button"
-              onClick={() => set('subtype', s.id)}
+              onClick={() => handleSubtypeSelect(s.id)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 ${
                 filters.subtype === s.id
                   ? 'bg-purple-700 text-white shadow-md shadow-purple-300'
@@ -416,16 +429,62 @@ function AccessoriesContent() {
             >
               <span>{s.icon}</span>
               <span>{s.label}</span>
+              {s.id === 'ALL' && <span className="text-[10px] ml-0.5">{showCategoryDropdown ? '▲' : '▼'}</span>}
             </button>
           ))}
           <Link
-            href="/computer-parts"
+            href="/computer-parts?popup=true"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-teal-100 text-teal-700 hover:bg-teal-200 transition-all flex-shrink-0 ml-auto"
           >
             <span>🖥️</span>
             <span>← Computer Parts</span>
           </Link>
         </div>
+
+        {/* ── DROPDOWN MENU POPUP BELOW THE BAR ──────────────────────────── */}
+        {showCategoryDropdown && (
+          <div className="max-w-7xl mx-auto px-4 relative">
+            <div className="absolute left-4 top-1 z-50 bg-white border-2 border-purple-600 rounded-2xl shadow-2xl p-5 w-full max-w-3xl animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="flex items-center justify-between border-b border-gray-100 pb-2 mb-3">
+                <div className="flex items-center space-x-2">
+                  <span className="text-xl">🎮</span>
+                  <h3 className="font-black text-sm text-purple-900 uppercase tracking-wide">Computer Accessories Categories</h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowCategoryDropdown(false)}
+                  className="text-xs font-bold text-gray-400 hover:text-purple-800 px-2 py-1"
+                >
+                  ✕ Close Dropdown
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-80 overflow-y-auto">
+                {PERIPH_SUBTYPES.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      set('subtype', cat.id);
+                      setShowCategoryDropdown(false);
+                    }}
+                    className={`flex items-center space-x-2.5 p-2.5 rounded-xl border text-left transition-all ${
+                      filters.subtype === cat.id
+                        ? 'border-purple-600 bg-purple-50 text-purple-900 font-bold'
+                        : 'border-gray-100 hover:border-purple-300 hover:bg-purple-50/50 text-gray-700'
+                    }`}
+                  >
+                    <span className="text-2xl">{cat.icon}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold truncate">{cat.label}</div>
+                      <div className="text-[10px] text-gray-400 font-semibold">{cat.count} listings</div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       <main className="max-w-7xl mx-auto px-4 py-6 w-full flex-1">
@@ -459,12 +518,21 @@ function AccessoriesContent() {
 
               {/* Category list */}
               <div className="space-y-1.5">
-                <h4 className="text-[11px] font-black text-purple-800 uppercase tracking-wider">ACCESSORY TYPE</h4>
+                <div className="flex items-center justify-between">
+                  <h4 className="text-[11px] font-black text-purple-800 uppercase tracking-wider">ACCESSORY TYPE</h4>
+                  <button
+                    type="button"
+                    onClick={() => setShowCategoryDropdown(!showCategoryDropdown)}
+                    className="text-[10px] font-bold text-purple-600 hover:underline"
+                  >
+                    Dropdown Menu ▾
+                  </button>
+                </div>
                 <ul className="space-y-0.5">
                   {PERIPH_SUBTYPES.map((s) => (
                     <li
                       key={s.id}
-                      onClick={() => set('subtype', s.id)}
+                      onClick={() => handleSubtypeSelect(s.id)}
                       className={`flex items-center gap-2 px-2 py-1.5 rounded-lg cursor-pointer text-xs font-semibold transition-colors ${
                         filters.subtype === s.id
                           ? 'bg-purple-700 text-white font-bold'
@@ -541,6 +609,13 @@ function AccessoriesContent() {
                 </p>
               </div>
               <div className="flex items-center gap-3 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setShowCategoryDropdown(!showCategoryDropdown)}
+                  className="px-3 py-1.5 bg-purple-50 border border-purple-200 text-purple-800 font-bold rounded-lg hover:bg-purple-100 transition-colors flex items-center gap-1.5"
+                >
+                  <span>🎮 Category Selector ▾</span>
+                </button>
                 <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
                   {(['grid', 'list'] as const).map((mode) => (
                     <button key={mode} type="button" onClick={() => setViewMode(mode)}
@@ -548,7 +623,7 @@ function AccessoriesContent() {
                       title={mode === 'grid' ? 'Grid View' : 'List View'}
                     >
                       {mode === 'grid' ? (
-                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z" /></svg>
+                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z" /></svg>
                       ) : (
                         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" /></svg>
                       )}
@@ -578,10 +653,14 @@ function AccessoriesContent() {
             ) : viewMode === 'grid' ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {filtered.map((item) => (
-                  <div key={item.id} className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-200 group cursor-pointer">
+                  <div
+                    key={item.id}
+                    onClick={() => router.push(`/item/${item.id}`)}
+                    className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-200 group cursor-pointer"
+                  >
                     <div className="relative overflow-hidden">
                       <img src={item.image} alt={item.title} className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300" />
-                      <button type="button" onClick={() => toggleFav(item.id)}
+                      <button type="button" onClick={(e) => toggleFav(item.id, e)}
                         className="absolute top-2.5 right-2.5 w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow hover:scale-110 transition-transform"
                         aria-label="Toggle Favourite">{item.isFavorite ? '❤️' : '🤍'}</button>
                       <span className={`absolute top-2.5 left-2.5 text-[10px] font-black px-2 py-0.5 rounded-full ${condBadge(item.condition)}`}>{item.condition}</span>
@@ -607,7 +686,11 @@ function AccessoriesContent() {
             ) : (
               <div className="space-y-3">
                 {filtered.map((item) => (
-                  <div key={item.id} className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-all flex items-center gap-4 group cursor-pointer">
+                  <div
+                    key={item.id}
+                    onClick={() => router.push(`/item/${item.id}`)}
+                    className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-all flex items-center gap-4 group cursor-pointer"
+                  >
                     <img src={item.image} alt={item.title} className="w-28 h-20 rounded-lg object-cover flex-shrink-0" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
@@ -615,7 +698,7 @@ function AccessoriesContent() {
                           <div className="text-xl font-black text-purple-800">₹ {item.price.toLocaleString('en-IN')}</div>
                           <h3 className="text-xs font-bold text-gray-800 group-hover:text-purple-700 line-clamp-1 mt-0.5">{item.title}</h3>
                         </div>
-                        <button type="button" onClick={() => toggleFav(item.id)} className="text-lg flex-shrink-0">{item.isFavorite ? '❤️' : '🤍'}</button>
+                        <button type="button" onClick={(e) => toggleFav(item.id, e)} className="text-lg flex-shrink-0">{item.isFavorite ? '❤️' : '🤍'}</button>
                       </div>
                       <div className="flex flex-wrap gap-1 mt-2">
                         {Object.values(item.specs).slice(0, 4).map((v, i) => (

@@ -19,6 +19,16 @@ export const OlxHeader: React.FC<OlxHeaderProps> = ({
 }) => {
   const [showLocationDropdown, setShowLocationDropdown] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setShowProfileMenu(false);
+  };
+
+  const handleLogin = () => {
+    setIsLoggedIn(true);
+  };
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const [currentLang, setCurrentLang] = useState<'ENGLISH' | 'HINDI'>('ENGLISH');
 
@@ -174,89 +184,97 @@ export const OlxHeader: React.FC<OlxHeaderProps> = ({
           </svg>
         </Link>
 
-        {/* User Account Avatar Menu */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => setShowProfileMenu(!showProfileMenu)}
-            className="flex items-center space-x-1 p-1 hover:bg-gray-200/50 rounded-full transition-colors focus:outline-none"
-          >
-            <img
-              src={INITIAL_USER.avatar}
-              alt={INITIAL_USER.name}
-              className="w-8 h-8 rounded-full object-cover border border-olx-teal"
-            />
-            <svg className="w-4 h-4 text-olx-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
+        {/* User Account Avatar Menu / Login */}
+        {isLoggedIn ? (
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setShowProfileMenu(!showProfileMenu)}
+              className="flex items-center space-x-1 p-1 hover:bg-gray-200/50 rounded-full transition-colors focus:outline-none"
+            >
+              <img
+                src={INITIAL_USER.avatar}
+                alt={INITIAL_USER.name}
+                className="w-8 h-8 rounded-full object-cover border border-olx-teal"
+              />
+              <svg className="w-4 h-4 text-olx-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
 
-          {showProfileMenu && (
-            <div className="absolute right-0 mt-2 w-64 bg-white border border-olx-borderDark rounded-lg shadow-xl z-50 py-2">
-              <div className="px-4 py-3 border-b border-gray-100 flex items-center space-x-3">
-                <img
-                  src={INITIAL_USER.avatar}
-                  alt={INITIAL_USER.name}
-                  className="w-10 h-10 rounded-full object-cover"
-                />
-                <div className="min-w-0">
-                  <h4 className="font-bold text-sm text-olx-teal truncate">{INITIAL_USER.name}</h4>
-                  <Link href="/profile" onClick={() => setShowProfileMenu(false)} className="text-xs text-olx-cyan font-semibold hover:underline">
-                    View and edit profile
+            {showProfileMenu && (
+              <div className="absolute right-0 mt-2 w-64 bg-white border border-olx-borderDark rounded-lg shadow-xl z-50 py-2">
+                <div className="px-4 py-3 border-b border-gray-100 flex items-center space-x-3">
+                  <img
+                    src={INITIAL_USER.avatar}
+                    alt={INITIAL_USER.name}
+                    className="w-10 h-10 rounded-full object-cover"
+                  />
+                  <div className="min-w-0">
+                    <h4 className="font-bold text-sm text-olx-teal truncate">{INITIAL_USER.name}</h4>
+                    <Link href="/profile" onClick={() => setShowProfileMenu(false)} className="text-xs text-olx-cyan font-semibold hover:underline">
+                      View and edit profile
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="py-1 text-sm text-olx-teal font-semibold">
+                  <Link
+                    href="/profile"
+                    onClick={() => setShowProfileMenu(false)}
+                    className="px-4 py-2.5 hover:bg-olx-cyanLight/20 flex items-center space-x-3"
+                  >
+                    <svg className="w-5 h-5 text-olx-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1.172 1.172 0 01.828.293l5.414 5.414a1.172 1.172 0 01.293.828V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>My Ads</span>
+                  </Link>
+
+                  <Link
+                    href="/wishlist"
+                    onClick={() => setShowProfileMenu(false)}
+                    className="px-4 py-2.5 hover:bg-olx-cyanLight/20 flex items-center space-x-3"
+                  >
+                    <svg className="w-5 h-5 text-olx-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    <span>Favorites & Saved Ads</span>
+                  </Link>
+
+                  <Link
+                    href="/nf/chat"
+                    onClick={() => setShowProfileMenu(false)}
+                    className="px-4 py-2.5 hover:bg-olx-cyanLight/20 flex items-center space-x-3"
+                  >
+                    <svg className="w-5 h-5 text-olx-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    <span>Chat & Offers</span>
                   </Link>
                 </div>
+
+                <div className="border-t border-gray-100 pt-1">
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full text-left px-4 py-2 text-xs font-bold text-red-600 hover:bg-red-50 flex items-center space-x-2"
+                  >
+                    <span>🚪</span>
+                    <span>Logout Session</span>
+                  </button>
+                </div>
               </div>
-
-              <div className="py-1 text-sm text-olx-teal font-semibold">
-                <Link
-                  href="/profile"
-                  onClick={() => setShowProfileMenu(false)}
-                  className="px-4 py-2.5 hover:bg-olx-cyanLight/20 flex items-center space-x-3"
-                >
-                  <svg className="w-5 h-5 text-olx-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1.172 1.172 0 01.828.293l5.414 5.414a1.172 1.172 0 01.293.828V19a2 2 0 01-2 2z" />
-                  </svg>
-                  <span>My Ads</span>
-                </Link>
-
-                <Link
-                  href="/wishlist"
-                  onClick={() => setShowProfileMenu(false)}
-                  className="px-4 py-2.5 hover:bg-olx-cyanLight/20 flex items-center space-x-3"
-                >
-                  <svg className="w-5 h-5 text-olx-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                  </svg>
-                  <span>Favorites & Saved Ads</span>
-                </Link>
-
-                <Link
-                  href="/nf/chat"
-                  onClick={() => setShowProfileMenu(false)}
-                  className="px-4 py-2.5 hover:bg-olx-cyanLight/20 flex items-center space-x-3"
-                >
-                  <svg className="w-5 h-5 text-olx-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                  </svg>
-                  <span>Chat & Offers</span>
-                </Link>
-              </div>
-
-              <div className="border-t border-gray-100 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowProfileMenu(false);
-                    alert('Logged out successfully.');
-                  }}
-                  className="w-full text-left px-4 py-2 text-xs font-bold text-red-600 hover:bg-red-50"
-                >
-                  Logout Session
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={handleLogin}
+            className="font-bold text-sm text-olx-teal underline hover:text-olx-cyan px-2 py-1"
+          >
+            Login / Sign Up
+          </button>
+        )}
 
         {/* Rainbow + SELL HARDWARE Button */}
         <Link href="/post" className="olx-sell-btn flex items-center space-x-1">

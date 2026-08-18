@@ -67,7 +67,7 @@ export const OlxCategoryRibbon: React.FC = () => {
                     <div className="border-t border-gray-100 pt-4">
                       <h3 className="text-xs font-black text-purple-800 uppercase tracking-wider mb-3">🎮 Computer Accessories</h3>
                       <Link
-                        href="/computer-accessories"
+                        href="/computer-accessories?popup=true"
                         onClick={() => setShowMegaMenu(false)}
                         className="flex items-center space-x-3 p-2.5 rounded-lg hover:bg-purple-50 transition-all group border border-transparent hover:border-purple-200"
                       >
@@ -90,7 +90,7 @@ export const OlxCategoryRibbon: React.FC = () => {
 
         {/* Quick Category Ribbon Links */}
         <div className="flex-1 flex items-center space-x-6 text-xs font-bold text-olx-teal overflow-x-auto scrollbar-none py-1">
-          <Link href="/computer-parts" className="hover:text-olx-cyan transition-colors flex-shrink-0 text-teal-700 font-black">
+          <Link href="/computer-parts?popup=true" className="hover:text-olx-cyan transition-colors flex-shrink-0 text-teal-700 font-black">
             🖥️ Computer Parts
           </Link>
           <div className="h-3.5 w-px bg-gray-300 flex-shrink-0" />
@@ -113,7 +113,7 @@ export const OlxCategoryRibbon: React.FC = () => {
             Monitors
           </Link>
           <div className="h-3.5 w-px bg-gray-300 flex-shrink-0" />
-          <Link href="/computer-accessories" className="hover:text-purple-600 transition-colors flex-shrink-0 text-purple-700 font-black">
+          <Link href="/computer-accessories?popup=true" className="hover:text-purple-600 transition-colors flex-shrink-0 text-purple-700 font-black">
             🎮 Computer Accessories
           </Link>
         </div>
