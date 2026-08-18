@@ -21,13 +21,19 @@ export const OlxHeader: React.FC<OlxHeaderProps> = ({
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(true);
 
+  React.useEffect(() => {
+    const session = localStorage.getItem('pcb_user_logged_in');
+    if (session === 'false') {
+      setIsLoggedIn(false);
+    } else if (session === 'true') {
+      setIsLoggedIn(true);
+    }
+  }, []);
+
   const handleLogout = () => {
     setIsLoggedIn(false);
     setShowProfileMenu(false);
-  };
-
-  const handleLogin = () => {
-    setIsLoggedIn(true);
+    localStorage.setItem('pcb_user_logged_in', 'false');
   };
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const [currentLang, setCurrentLang] = useState<'ENGLISH' | 'HINDI'>('ENGLISH');
@@ -267,13 +273,12 @@ export const OlxHeader: React.FC<OlxHeaderProps> = ({
             )}
           </div>
         ) : (
-          <button
-            type="button"
-            onClick={handleLogin}
+          <Link
+            href="/login"
             className="font-bold text-sm text-olx-teal underline hover:text-olx-cyan px-2 py-1"
           >
             Login / Sign Up
-          </button>
+          </Link>
         )}
 
         {/* Rainbow + SELL HARDWARE Button */}
