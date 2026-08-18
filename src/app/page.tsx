@@ -1,242 +1,171 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ListingCard } from '@/components/listings/ListingCard';
-import { ContactActionBar } from '@/components/listings/ContactActionBar';
-import { FuzzyMap } from '@/components/map/FuzzyMap';
-import { ChatDrawer } from '@/components/chat/ChatDrawer';
-import { SafetyBanner } from '@/components/common/SafetyBanner';
-import { EscrowCheckoutModal } from '@/components/escrow/EscrowCheckoutModal';
-import { ListingCategory, ListingCondition, FulfillmentTrack, ListingDto } from '@/types';
-import { Cpu, ShieldCheck, MapPin, Search, SlidersHorizontal, MessageSquare, CreditCard } from 'lucide-react';
+import Link from 'next/link';
+import { OlxHeader } from '@/components/olx/OlxHeader';
+import { OlxCategoryRibbon } from '@/components/olx/OlxCategoryRibbon';
+import { OlxItemCard } from '@/components/olx/OlxItemCard';
+import { OlxFooter } from '@/components/olx/OlxFooter';
+import { INITIAL_ITEMS, OLX_CATEGORIES, OlxItem } from '@/lib/olxData';
 
-const MOCK_LISTINGS: ListingDto[] = [
-  {
-    id: 'IND-PC-99104',
-    sellerId: 'usr_441209',
-    title: 'AMD Ryzen 7 5800X3D Processor (AM4 Socket, 3D V-Cache)',
-    description: 'Mint condition CPU used in desktop for 6 months. Comes with original GST invoice from PrimeABGB.',
-    price: 19500,
-    category: ListingCategory.CPU,
-    condition: ListingCondition.PRE_OWNED,
-    technicalSpecs: {
-      socket: 'AM4',
-      tdp: '105W',
-      coresThreads: '8C/16T',
-      hasInvoice: true,
-      hasOriginalBox: true,
-      warrantyExpiry: '2027-02-15',
-    },
-    contactPreferences: {
-      phone_call_enabled: true,
-      whatsapp_enabled: true,
-      in_app_chat_enabled: true,
-      use_masked_calling: false,
-      call_available_hours: { start: '10:00', end: '20:00' },
-    },
-    securityMetadata: {
-      phone_verified_via_otp: true,
-      daily_reveal_count: 4,
-    },
-    fulfillmentTracks: [FulfillmentTrack.LOCAL_PICKUP, FulfillmentTrack.COURIER_ESCROW],
-    location: {
-      latitude: 12.9716,
-      longitude: 77.5946,
-      city: 'Bengaluru',
-      pincode: '560001',
-      state: 'Karnataka',
-    },
-    status: 'ACTIVE' as any,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-  {
-    id: 'IND-PC-99105',
-    sellerId: 'usr_882103',
-    title: 'NVIDIA RTX 4070 Ti Super 16GB GDDR6X (Open-Box)',
-    description: 'Open-box unit tested for benchmarks only. 3 Years Brand Warranty.',
-    price: 68500,
-    category: ListingCategory.GPU,
-    condition: ListingCondition.OPEN_BOX,
-    technicalSpecs: {
-      vram: '16GB GDDR6X',
-      tdp: '285W',
-      powerPins: '12VHPWR 16-pin',
-      lengthMm: 304,
-      slotWidth: '3-Slot',
-      hasInvoice: true,
-      hasOriginalBox: true,
-    },
-    contactPreferences: {
-      phone_call_enabled: true,
-      whatsapp_enabled: true,
-      in_app_chat_enabled: true,
-      use_masked_calling: false,
-      call_available_hours: { start: '09:00', end: '21:00' },
-    },
-    securityMetadata: {
-      phone_verified_via_otp: true,
-      daily_reveal_count: 2,
-    },
-    fulfillmentTracks: [FulfillmentTrack.COURIER_ESCROW],
-    location: {
-      latitude: 19.0760,
-      longitude: 72.8777,
-      city: 'Mumbai',
-      pincode: '400001',
-      state: 'Maharashtra',
-    },
-    status: 'ACTIVE' as any,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-];
+export default function OlxHomePage() {
+  const [items, setItems] = useState<OlxItem[]>(INITIAL_ITEMS);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedLocation, setSelectedLocation] = useState('India');
 
-export default function Home() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
-  const [radiusKm, setRadiusKm] = useState<number>(15);
-  const [activeListing, setActiveListing] = useState<ListingDto>(MOCK_LISTINGS[0]);
-  const [showChatDrawer, setShowChatDrawer] = useState<boolean>(false);
-  const [showCheckoutModal, setShowCheckoutModal] = useState<boolean>(false);
+  const handleToggleFavorite = (itemId: string) => {
+    setItems((prev) =>
+      prev.map((item) =>
+        item.id === itemId ? { ...item, isFavorite: !item.isFavorite } : item
+      )
+    );
+  };
+
+  const filteredItems = items.filter((item) => {
+    const matchesSearch =
+      !searchQuery ||
+      item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.category.toLowerCase().includes(searchQuery.toLowerCase());
+
+    const matchesLocation =
+      selectedLocation === 'India' ||
+      item.location.toLowerCase().includes(selectedLocation.toLowerCase().split(',')[0]);
+
+    return matchesSearch && matchesLocation;
+  });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-slate-900 via-pcb-card to-slate-900 border border-pcb-border rounded-2xl p-8 shadow-2xl relative overflow-hidden">
-        <div className="max-w-2xl space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-pcb-accent/10 border border-pcb-accent/30 rounded-full text-pcb-accent text-xs font-mono font-bold">
-            <ShieldCheck className="w-4 h-4" />
-            <span>Phase 3 Active: Shipping, Digital Escrow & Cloudflare R2 Chain-of-Custody</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-            Escrow Protected <span className="text-pcb-accent">PC Hardware</span> Marketplace
-          </h1>
-          <p className="text-gray-400 text-sm sm:text-base">
-            Pan-India courier shipping via Cashfree Nodal Escrow & Shiprocket. Chain-of-custody packing & unboxing videos backed by Cloudflare R2 object storage.
-          </p>
+    <div className="min-h-screen bg-olx-bg text-olx-teal flex flex-col justify-between font-sans">
+      <div>
+        {/* Header */}
+        <OlxHeader
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          selectedLocation={selectedLocation}
+          setSelectedLocation={setSelectedLocation}
+        />
 
-          {/* Action Trigger Buttons */}
-          <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              onClick={() => setShowCheckoutModal(true)}
-              className="px-5 py-3 bg-pcb-accent hover:bg-pcb-accentHover text-slate-950 font-bold rounded-xl text-xs transition-colors flex items-center space-x-2 shadow-lg"
-            >
-              <CreditCard className="w-4 h-4" />
-              <span>Test Escrow Checkout (Sandbox)</span>
-            </button>
-            <a
-              href="/orders/ORD-PCB-889102"
-              className="px-5 py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl text-xs transition-colors flex items-center space-x-2 border border-slate-700"
-            >
-              <span>View Order Timeline Tracker</span>
-            </a>
-            <a
-              href="/admin/disputes"
-              className="px-5 py-3 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-bold rounded-xl text-xs transition-colors"
-            >
-              <span>Admin Dispute Console</span>
-            </a>
-          </div>
-        </div>
-      </section>
+        {/* Category Ribbon */}
+        <OlxCategoryRibbon />
 
-      {/* Safety Warning Banner (Reused Component) */}
-      <SafetyBanner variant="escrow" />
+        {/* Hero Promo Banner */}
+        <div className="max-w-7xl mx-auto px-4 mt-6">
+          <div className="bg-gradient-to-r from-olx-teal via-[#004d56] to-olx-teal text-white rounded-lg p-8 md:p-10 flex flex-col md:flex-row items-center justify-between shadow-lg relative overflow-hidden">
+            <div className="space-y-3 z-10 max-w-xl">
+              <span className="inline-block bg-olx-yellow text-olx-teal text-xs font-black uppercase px-2.5 py-1 rounded">
+                India's Dedicated PC Hardware Marketplace
+              </span>
+              <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                Buy & Sell PC Hardware, Laptops & IT Components
+              </h1>
+              <p className="text-sm text-gray-200 font-normal">
+                Discover verified deals on pre-owned Gaming Rigs, GPUs, CPUs, Laptops, Monitors & PC Hardware nearby.
+              </p>
 
-      {/* Category Filter Ribbon */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold flex items-center space-x-2">
-            <SlidersHorizontal className="w-5 h-5 text-pcb-accent" />
-            <span>Hardware Category Filtering</span>
-          </h2>
-          <span className="text-xs text-gray-400 font-mono">PostGIS Radius: {radiusKm} km</span>
-        </div>
-
-        <div className="flex space-x-3 overflow-x-auto pb-2 scrollbar-none">
-          {['ALL', 'GPU', 'CPU', 'RAM', 'MOTHERBOARD', 'STORAGE', 'PSU', 'CABINET'].map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-colors flex-shrink-0 ${
-                selectedCategory === cat
-                  ? 'bg-pcb-accent text-slate-950'
-                  : 'bg-pcb-card border border-pcb-border text-gray-300 hover:border-gray-600'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* Active Listings Grid */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold">Listings with Escrow Shipping Enabled</h2>
-            <button
-              onClick={() => setShowChatDrawer(true)}
-              className="flex items-center space-x-1.5 px-3 py-1.5 bg-pcb-accent/10 border border-pcb-accent/30 text-pcb-accent font-bold text-xs rounded-lg hover:bg-pcb-accent/20 transition-colors"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>Open In-App Demo Chat</span>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {MOCK_LISTINGS.map((listing) => (
-              <div key={listing.id} onClick={() => setActiveListing(listing)} className="cursor-pointer">
-                <ListingCard listing={listing} />
+              <div className="pt-2 flex items-center space-x-4">
+                <Link
+                  href="/computers-laptops_c1505"
+                  className="px-6 py-2.5 bg-olx-cyanLight hover:bg-olx-cyan text-olx-teal font-bold rounded shadow transition-colors text-sm"
+                >
+                  Browse Computers & Laptops
+                </Link>
+                <Link
+                  href="/post"
+                  className="px-6 py-2.5 bg-white hover:bg-gray-100 text-olx-teal font-bold rounded shadow transition-colors text-sm"
+                >
+                  Post Free Ad Now
+                </Link>
               </div>
+            </div>
+
+            <div className="mt-6 md:mt-0 z-10 flex-shrink-0">
+              <div className="w-48 h-48 bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-4 flex flex-col items-center justify-center text-center shadow-inner">
+                <span className="text-5xl mb-2">💻</span>
+                <span className="font-extrabold text-lg">14,250+</span>
+                <span className="text-xs text-gray-300">Active PC Hardware & Laptop Listings</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Visual Category Icons Grid */}
+        <section className="max-w-7xl mx-auto px-4 mt-10">
+          <h2 className="text-xl font-black text-olx-teal mb-4 uppercase tracking-tight">
+            Explore Hardware Categories
+          </h2>
+
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-3">
+            {OLX_CATEGORIES.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/computers-laptops_c1505?cat=${cat.id}`}
+                className="bg-white border border-olx-border rounded-lg p-3 flex flex-col items-center text-center hover:border-olx-cyan hover:shadow transition-all group"
+              >
+                <span className="text-3xl mb-1 group-hover:scale-110 transition-transform">{cat.icon}</span>
+                <span className="text-[11px] font-bold text-olx-teal leading-tight group-hover:text-olx-cyan truncate w-full">
+                  {cat.name}
+                </span>
+              </Link>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Selected Item Privacy Map & Action Bar */}
-        <div className="space-y-6">
-          <h2 className="text-xl font-bold">500m Location & Seller Action Bar</h2>
+        {/* Fresh Recommendations Listing Grid */}
+        <section className="max-w-7xl mx-auto px-4 mt-10">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-xl font-black text-olx-teal uppercase tracking-tight">
+              Fresh Recommendations
+            </h2>
 
-          <FuzzyMap
-            listingId={activeListing.id}
-            city={activeListing.location.city}
-            pincode={activeListing.location.pincode}
-            fuzzyLatitude={activeListing.location.latitude + 0.003}
-            fuzzyLongitude={activeListing.location.longitude + 0.002}
-          />
-
-          <div className="bg-pcb-card border border-pcb-border rounded-xl p-4 space-y-3">
-            <h4 className="font-bold text-sm text-pcb-accent">{activeListing.title}</h4>
-            <ContactActionBar
-              listingId={activeListing.id}
-              title={activeListing.title}
-              price={activeListing.price}
-              sellerPhone="+919876543210"
-              preferences={activeListing.contactPreferences}
-            />
+            <div className="text-xs text-gray-500 font-semibold">
+              Showing <span className="text-olx-teal font-bold">{filteredItems.length}</span> items
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* Modals & Drawers */}
-      <ChatDrawer
-        isOpen={showChatDrawer}
-        onClose={() => setShowChatDrawer(false)}
-        listingId={activeListing.id}
-        listingTitle={activeListing.title}
-        category={activeListing.category}
-      />
+          {filteredItems.length === 0 ? (
+            <div className="bg-white border border-olx-border rounded-lg p-12 text-center my-6 space-y-4">
+              <div className="text-5xl">🔍</div>
+              <h3 className="text-lg font-bold text-olx-teal">No matching listings found</h3>
+              <p className="text-xs text-gray-500">Try adjusting your search criteria or location filter.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedLocation('India');
+                }}
+                className="px-5 py-2 bg-olx-teal text-white rounded font-bold text-xs"
+              >
+                Clear Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {filteredItems.map((item) => (
+                <OlxItemCard
+                  key={item.id}
+                  item={item}
+                  onToggleFavorite={handleToggleFavorite}
+                />
+              ))}
+            </div>
+          )}
 
-      <EscrowCheckoutModal
-        isOpen={showCheckoutModal}
-        onClose={() => setShowCheckoutModal(false)}
-        listingId={activeListing.id}
-        title={activeListing.title}
-        price={activeListing.price}
-        onCheckoutSuccess={(orderId) => {
-          window.location.href = `/orders/${orderId}`;
-        }}
-      />
+          {/* Load More Button */}
+          <div className="text-center mt-10">
+            <button
+              type="button"
+              onClick={() => alert('All fresh recommendations loaded!')}
+              className="px-8 py-3 bg-white border-2 border-olx-teal text-olx-teal hover:bg-olx-teal hover:text-white font-bold rounded text-sm transition-colors shadow-sm"
+            >
+              Load More Recommendations
+            </button>
+          </div>
+        </section>
+      </div>
+
+      {/* Footer */}
+      <OlxFooter />
     </div>
   );
 }

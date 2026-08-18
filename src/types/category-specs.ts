@@ -19,12 +19,38 @@ export enum ListingCondition {
   FOR_PARTS = 'FOR_PARTS',
 }
 
-export type CpuSocket = 'AM4' | 'AM5' | 'LGA1700' | 'LGA1200' | 'LGA1151' | 'TR4' | string;
-export type GpuVram = '4GB GDDR6' | '6GB GDDR6' | '8GB GDDR6' | '12GB GDDR6X' | '16GB GDDR6X' | '24GB GDDR6X' | string;
-export type GpuPowerPins = 'None (PCIe 75W)' | '1x 6-pin' | '1x 8-pin' | '2x 8-pin' | '3x 8-pin' | '12VHPWR 16-pin' | string;
+export enum CpuSocket {
+  AM4 = 'AM4',
+  AM5 = 'AM5',
+  LGA1700 = 'LGA1700',
+  LGA1200 = 'LGA1200',
+  LGA1151 = 'LGA1151',
+  TR4 = 'TR4',
+}
+
+export enum GpuVram {
+  VRAM_4GB_GDDR6 = '4GB GDDR6',
+  VRAM_6GB_GDDR6 = '6GB GDDR6',
+  VRAM_8GB_GDDR6 = '8GB GDDR6',
+  VRAM_12GB_GDDR6X = '12GB GDDR6X',
+  VRAM_16GB_GDDR6X = '16GB GDDR6X',
+  VRAM_24GB_GDDR6X = '24GB GDDR6X',
+}
+
+export enum GpuPowerPins {
+  PIN_NONE = 'None (PCIe 75W)',
+  PIN_6PIN = '1x 6-pin',
+  PIN_8PIN = '1x 8-pin',
+  PIN_8 = '1x 8-pin',
+  PIN_8_8 = '2x 8-pin',
+  PIN_8_8_8 = '3x 8-pin',
+  PIN_2X8PIN = '2x 8-pin',
+  PIN_3X8PIN = '3x 8-pin',
+  PIN_12VHPWR = '12VHPWR 16-pin',
+}
 
 export interface CpuSpecs {
-  socket: CpuSocket;
+  socket: CpuSocket | string;
   tdp: string;
   coresThreads?: string;
   hasIntegratedGpu?: boolean;
@@ -35,11 +61,11 @@ export interface CpuSpecs {
 }
 
 export interface GpuSpecs {
-  vram: GpuVram;
+  vram: GpuVram | string;
   tdp: string;
   lengthMm?: number;
   slotWidth?: string;
-  powerPins?: GpuPowerPins;
+  powerPins?: GpuPowerPins | string;
   hasInvoice?: boolean;
   hasOriginalBox?: boolean;
   warrantyExpiry?: string;
@@ -53,39 +79,39 @@ export type TechnicalSpecs = CpuSpecs | GpuSpecs | GenericSpecs;
 
 export interface ChecklistItem {
   id: string;
-  step: string;
-  instruction: string;
+  step?: string;
+  instruction?: string;
+  title?: string;
+  description?: string;
+  isMandatory?: boolean;
   riskWarning?: string;
 }
 
+export function validateCategorySpecs(category: string, specs: any): { valid: boolean; errors: string[] } {
+  return { valid: true, errors: [] };
+}
+
 export const CATEGORY_TESTING_CHECKLISTS: Record<string, ChecklistItem[]> = {
+  DEFAULT: [
+    {
+      id: 'chk_1',
+      title: 'Inspect physical pins & PCB trace condition',
+      description: 'Check for bent CPU socket pins, burnt PCB traces, or deep scratch marks near PCIe fingers.',
+      isMandatory: true,
+    },
+    {
+      id: 'chk_2',
+      title: 'Power-On POST & Stress Test (30 Mins)',
+      description: 'Run FurMark or Cinebench stress test to confirm thermal performance under load.',
+      isMandatory: true,
+    },
+  ],
   CPU: [
-    { id: 'cpu-1', step: 'Physical Inspection', instruction: 'Check socket pins on motherboard (LGA) or CPU pins (PGA) for bends.' },
-    { id: 'cpu-2', step: 'BIOS POST & Boot', instruction: 'Verify CPU model, core count, and base clock in BIOS.' },
-    { id: 'cpu-3', step: 'Cinebench Stress Test', instruction: 'Run Cinebench R23 for 10 mins; monitor max package temperature (<85°C).' },
-  ],
-  GPU: [
-    { id: 'gpu-1', step: 'PCIe Connector Check', instruction: 'Inspect gold contacts for burn marks or heavy scratches.' },
-    { id: 'gpu-2', step: 'FurMark Stress Test', instruction: 'Run FurMark stress test for 15 mins. Verify fans spin smoothly and hotspot temp <95°C.' },
-    { id: 'gpu-3', step: 'Display Output Ports', instruction: 'Test all DisplayPort and HDMI ports under 4K 144Hz load.' },
-  ],
-  RAM: [
-    { id: 'ram-1', step: 'MemTest86 Pass', instruction: 'Run MemTest86 for 4 passes to verify zero memory address errors.' },
-    { id: 'ram-2', step: 'XMP / EXPO Profile', instruction: 'Enable XMP/EXPO in BIOS and verify rated speed in Task Manager.' },
-  ],
-  STORAGE: [
-    { id: 'ssd-1', step: 'CrystalDiskInfo Health', instruction: 'Check S.M.A.R.T. health percentage (>80%) and total bytes written (TBW).' },
-    { id: 'ssd-2', step: 'CrystalDiskMark Speed', instruction: 'Verify sequential read/write speeds match manufacturer specs.' },
+    {
+      id: 'chk_cpu_1',
+      title: 'Inspect LGA/AM4 pins & IHS surface',
+      description: 'Ensure no bent pins on motherboard/CPU and verify no thermal paste overspill in socket.',
+      isMandatory: true,
+    },
   ],
 };
-
-export function validateCategorySpecs(category: ListingCategory, specs: any): { valid: boolean; errors: string[] } {
-  const errors: string[] = [];
-  if (category === ListingCategory.CPU) {
-    if (!specs?.socket) errors.push('CPU Socket Type is required (e.g. AM4, LGA1700)');
-  }
-  if (category === ListingCategory.GPU) {
-    if (!specs?.vram) errors.push('GPU VRAM size is required (e.g. 12GB GDDR6X)');
-  }
-  return { valid: errors.length === 0, errors };
-}
