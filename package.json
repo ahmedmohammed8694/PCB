@@ -5,9 +5,9 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "npx prisma generate && next build",
-    "pages:build": "npx @cloudflare/next-on-pages@1",
-    "pages:deploy": "npx wrangler pages deploy .vercel/output/static --project-name=pcb",
-    "deploy": "npx wrangler pages deploy .vercel/output/static --project-name=pcb",
+    "pages:build": "npx @cloudflare/next-on-pages@1 && node scripts/prepare-assets.js",
+    "pages:deploy": "node scripts/prepare-assets.js && npx wrangler pages deploy .vercel/output/static --project-name=pcb",
+    "deploy": "node scripts/prepare-assets.js && npx wrangler deploy",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
