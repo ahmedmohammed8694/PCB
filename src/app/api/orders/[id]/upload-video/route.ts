@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { R2_CONFIG } from '@/lib/r2';
 
 export const runtime = 'edge';
 
@@ -18,11 +19,11 @@ export async function POST(req: Request, { params }: { params: { id: string } })
       return NextResponse.json({ error: 'Video file size exceeds 100MB' }, { status: 400 });
     }
 
-    // Target Cloudflare R2 Bucket Endpoint provided by user:
-    // https://b5f6e8d94736047d7cc5368e52b4eadc.r2.cloudflarestorage.com/pcb
-    const r2BucketName = 'pcb';
+    // Target Cloudflare R2 Bucket Endpoint:
+    // https://59c3664f6fa4641913319c39b4b6047b.r2.cloudflarestorage.com/pcb-data
+    const r2BucketName = R2_CONFIG.bucketName;
     const filename = `${orderId}_${type}_${Date.now()}.mp4`;
-    const videoUrl = `https://b5f6e8d94736047d7cc5368e52b4eadc.r2.cloudflarestorage.com/${r2BucketName}/${filename}`;
+    const videoUrl = `${R2_CONFIG.s3Endpoint}/${filename}`;
 
     console.log(`[Cloudflare R2] Streamed upload for ${filename} to bucket ${r2BucketName}`);
 

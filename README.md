@@ -186,9 +186,9 @@ PCB is configured for deployment on Cloudflare Pages using `wrangler`:
 ```jsonc
 {
   "name": "pcb",
-  "pages_build_output_dir": ".next",
-  "compatibility_date": "2026-08-01",
-  "r2_buckets": [{ "binding": "PCB_VIDEO_BUCKET", "bucket_name": "pcb" }],
+  "pages_build_output_dir": ".vercel/output/static",
+  "compatibility_date": "2026-09-09",
+  "r2_buckets": [{ "binding": "PCB_VIDEO_BUCKET", "bucket_name": "pcb-data" }],
   "kv_namespaces": [{ "binding": "PCB_OTP_STORE", "id": "pcb_otp_kv_namespace_id" }]
 }
 ```

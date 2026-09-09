@@ -11,8 +11,8 @@ export default function AdminSettingsPage() {
   const [shiprocketEmail, setShiprocketEmail] = useState('api@pcb.in');
   const [shiprocketPassword, setShiprocketPassword] = useState('••••••••••••');
 
-  const [r2BucketName, setR2BucketName] = useState('pcb');
-  const [r2AccountId, setR2AccountId] = useState('b5f6e8d94736047d7cc5368e52b4eadc');
+  const [r2BucketName, setR2BucketName] = useState('pcb-data');
+  const [r2AccountId, setR2AccountId] = useState('59c3664f6fa4641913319c39b4b6047b');
   const [r2AccessKey, setR2AccessKey] = useState('r2_access_demo_key');
   const [r2SecretKey, setR2SecretKey] = useState('r2_secret_demo_key');
 

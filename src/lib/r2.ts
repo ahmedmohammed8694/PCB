@@ -1,8 +1,8 @@
 export const R2_CONFIG = {
-  accountHash: 'b5f6e8d94736047d7cc5368e52b4eadc',
-  bucketName: 'pcb',
+  accountHash: '59c3664f6fa4641913319c39b4b6047b',
+  bucketName: 'pcb-data',
   region: 'Asia-Pacific (APAC)',
-  s3Endpoint: 'https://b5f6e8d94736047d7cc5368e52b4eadc.r2.cloudflarestorage.com/pcb',
+  s3Endpoint: 'https://59c3664f6fa4641913319c39b4b6047b.r2.cloudflarestorage.com/pcb-data',
   corsAllowedOrigins: ['http://localhost:3000', 'https://pcb.in', 'https://pcb.pages.dev'],
 };
 
