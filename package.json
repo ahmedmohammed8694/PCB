@@ -7,7 +7,7 @@
     "build": "npx prisma generate && next build",
     "pages:build": "npx @cloudflare/next-on-pages",
     "pages:deploy": "npx wrangler pages deploy .vercel/output/static --project-name=pcb",
-    "deploy": "rimraf .next/cache && npx wrangler pages deploy .next --project-name=pcb",
+    "deploy": "npx wrangler pages deploy .vercel/output/static --project-name=pcb",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
