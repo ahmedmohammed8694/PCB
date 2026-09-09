@@ -13,17 +13,5 @@
       "binding": "PCB_VIDEO_BUCKET",
       "bucket_name": "pcb-data"
     }
-  ],
-  "kv_namespaces": [
-    {
-      "binding": "PCB_OTP_STORE",
-      "id": "pcb_otp_kv_namespace_id"
-    }
-  ],
-  "hyperdrive": [
-    {
-      "binding": "HYPERDRIVE",
-      "id": "pcb_hyperdrive_connection_id"
-    }
   ]
 }
