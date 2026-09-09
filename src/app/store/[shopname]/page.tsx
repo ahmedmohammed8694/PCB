@@ -1,5 +1,7 @@
 'use client';
 
+export const runtime = 'edge';
+
 import React from 'react';
 import { ListingCard } from '@/components/listings/ListingCard';
 import { ListingCategory, ListingCondition, FulfillmentTrack, ListingDto } from '@/types';

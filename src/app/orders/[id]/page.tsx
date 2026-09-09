@@ -1,5 +1,7 @@
 'use client';
 
+export const runtime = 'edge';
+
 import React, { useState } from 'react';
 import { OrderTimeline } from '@/components/escrow/OrderTimeline';
 import { VideoUploadBox } from '@/components/escrow/VideoUploadBox';
